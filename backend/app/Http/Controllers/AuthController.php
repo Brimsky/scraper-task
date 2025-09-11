@@ -26,10 +26,8 @@ class AuthController extends Controller
             ], 401);
         }
 
-        // Delete old tokens
         $user->tokens()->delete();
 
-        // Create new token
         $token = $user->createToken('hackernews-token')->plainTextToken;
 
         return response()->json([

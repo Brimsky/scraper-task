@@ -18,7 +18,6 @@ class ArticleController extends Controller
 
         $query = Article::where('is_deleted', false);
 
-        // Search functionality
         if ($search) {
             $query->where(function($q) use ($search) {
                 $q->where('title', 'ILIKE', "%{$search}%")
@@ -26,7 +25,6 @@ class ArticleController extends Controller
             });
         }
 
-        // Sorting
         $allowedSorts = ['title', 'points', 'hn_created_at', 'created_at'];
         if (in_array($sortBy, $allowedSorts)) {
             $query->orderBy($sortBy, $sortOrder);
@@ -103,13 +101,11 @@ class ArticleController extends Controller
         $maxPoints = Article::where('is_deleted', false)->max('points');
         $latestScrape = Article::where('is_deleted', false)->latest('created_at')->first();
 
-        // Top articles by points
         $topArticles = Article::where('is_deleted', false)
             ->orderBy('points', 'desc')
             ->limit(5)
             ->get(['id', 'title', 'points', 'link']);
 
-        // Recent articles
         $recentArticles = Article::where('is_deleted', false)
             ->orderBy('created_at', 'desc')
             ->limit(5)
